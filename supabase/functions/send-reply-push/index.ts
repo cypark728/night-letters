@@ -40,7 +40,8 @@ Deno.serve(async request => {
       if(sent.has(subscription.id) || !shouldNotify(subscription,entry.member_id)) continue
       // Leave remaining work pending before hitting the platform's execution limit.
       if(Date.now()>deadline) { failed++; break }
-      // A logged-out/reassigned device must not retain its former membership's alerts.
+      // Preserve the last member across logout; re-login rebinds the subscription.
+      // Reject inconsistent/deleted membership records.
       const {data:device,error:deviceError}=await db.from('member_devices').select('member_id').eq('user_id',subscription.user_id).maybeSingle()
       if(deviceError) { failed++; continue }
       if(device?.member_id !== subscription.member_id) continue

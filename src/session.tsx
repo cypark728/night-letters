@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { ensureSession, fetchMembers, fetchMyMemberId, leaveDevice, type Member } from './lib/api'
+import { restorePush } from './lib/push'
 
 type Status = 'loading' | 'need-join' | 'ready' | 'error'
 
@@ -32,6 +33,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         return
       }
       const list = await fetchMembers()
+      await restorePush()
       setMembers(list)
       setMe(list.find((m) => m.id === myId) ?? null)
       setStatus('ready')
@@ -47,7 +49,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setStatus('loading')
       await refresh()
     } catch {
-      setError('알림 수신 해제 또는 로그아웃을 완료하지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.')
+      setError('로그아웃을 완료하지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.')
       setStatus('error')
     }
   }, [refresh])

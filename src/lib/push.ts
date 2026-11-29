@@ -37,6 +37,19 @@ export function warmPushWorker() {
   return Promise.resolve(undefined)
 }
 
+async function registerSubscription(subscription: PushSubscription) {
+  const keys=subscription.toJSON().keys
+  if(!keys?.p256dh || !keys.auth) throw new Error('알림 수신 정보를 만들지 못했어요.')
+  const {error}=await supabase.rpc('register_push',{p_endpoint:subscription.endpoint,p_p256dh:keys.p256dh,p_auth:keys.auth})
+  if(error) throw new Error('알림 연결에 실패했어요. 잠시 후 다시 시도해 주세요.')
+}
+
+// Rebind an existing opt-in without prompting or creating a subscription.
+export async function restorePush() {
+  const subscription=await currentPushSubscription()
+  if(subscription && Notification.permission==='granted') await registerSubscription(subscription)
+}
+
 export async function enablePush() {
   if(!publicKey) throw new Error('알림 연결 설정이 아직 준비되지 않았어요.')
   // This call MUST happen before the first await, inside the user's click.
@@ -47,18 +60,17 @@ export async function enablePush() {
   let subscription=await reg.pushManager.getSubscription()
   const key=Uint8Array.from(atob(publicKey.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-publicKey.length%4)%4)),char=>char.charCodeAt(0))
   if(!subscription) subscription=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
-  const keys=subscription.toJSON().keys
-  if(!keys?.p256dh || !keys.auth) throw new Error('알림 수신 정보를 만들지 못했어요.')
-  const {error}=await supabase.rpc('register_push',{p_endpoint:subscription.endpoint,p_p256dh:keys.p256dh,p_auth:keys.auth})
-  if(error) throw new Error('알림 등록에 실패했어요. 연결 설정을 확인하거나 잠시 후 다시 시도해 주세요.')
+  await registerSubscription(subscription)
 }
 
 export async function disablePush() {
   const subscription=await currentPushSubscription()
   if(!subscription) return
+  // Remove the browser opt-in first so a partial failure cannot restore it later.
+  const removed=await subscription.unsubscribe()
+  if(!removed && await currentPushSubscription()) throw new Error('알림을 끄지 못했어요. 다시 시도해 주세요.')
   const {error}=await supabase.rpc('unregister_push',{p_endpoint:subscription.endpoint})
   if(error) throw error
-  await subscription.unsubscribe()
 }
 
 export async function testPush() {

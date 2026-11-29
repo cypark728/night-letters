@@ -1,5 +1,6 @@
 import { ReplyCache } from './replyCache'
 import { supabase } from './supabase'
+import { disablePush } from './push'
 import { clearPreloadedPhotos } from './preloadPhoto'
 import { PhotoUrlCache } from './photoUrlCache'
 import { addDays } from './date'
@@ -65,6 +66,7 @@ export async function joinGroup(code: string, memberId: string): Promise<void> {
 
 /** 이 기기 연결 해제 (다른 이름으로 다시 들어가기) */
 export async function leaveDevice(): Promise<void> {
+  await disablePush()
   dayReplies.clear()
   photoUrls.clear()
   clearPreloadedPhotos()

@@ -42,9 +42,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const leave = useCallback(async () => {
-    await leaveDevice()
-    setStatus('loading')
-    await refresh()
+    try {
+      await leaveDevice()
+      setStatus('loading')
+      await refresh()
+    } catch {
+      setError('알림 수신 해제 또는 로그아웃을 완료하지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.')
+      setStatus('error')
+    }
   }, [refresh])
 
   useEffect(() => {

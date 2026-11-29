@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { LETTERS, addDays, currentLetter, letterForDate, letterGroup, mmdd, weekLabel } from '../lib/date'
 import { useSession } from '../session'
 import { Icon } from '../components/ui'
+import { PushSettings } from '../components/PushSettings'
 
 export default function Home() {
   const { me, leave } = useSession()
@@ -30,6 +31,7 @@ export default function Home() {
     </nav>
     <Link className="btn btn--ghost" to={`/share/${monday}`}>주일 모임 · 이번 주 함께 읽기</Link>
     <p className="muted small">{group[0].number}~{group.at(-1)?.number}번째 편지를 순서대로 읽어요. 전체 {LETTERS.length}편</p>
+    <PushSettings />
     <footer className="row-wrap"><span className="muted small">{me?.name}님으로 참여 중</span><button type="button" className="link-btn small" onClick={() => { if(confirm('이 기기에서 나갈까요?')) void leave() }}>로그아웃 · 이름 다시 선택</button></footer>
   </main></div>
 }

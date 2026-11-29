@@ -991,3 +991,5 @@ select.input { width: 100%; min-height: 48px; }
 
 /* The final week includes Saturday: keep all six choices usable on small phones. */
 .chips--six { grid-template-columns: repeat(6, minmax(44px, 1fr)); }
+.push-settings { padding:20px; }
+.push-settings p, .push-settings h2 { margin:0; }

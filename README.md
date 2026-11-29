@@ -77,3 +77,8 @@ src/components/          공통 UI, 답장 카드
 src/styles.css           디자인 토큰과 전체 스타일
 public/                  아이콘, PWA manifest
 ```
+
+
+## 새 답장 알림
+
+웹 푸시 최초 설정은 [WEB_PUSH_SETUP.md](docs/WEB_PUSH_SETUP.md)를 참고하세요. Supabase SQL·함수·웹훅 및 Vercel 공개키 설정이 필요합니다.

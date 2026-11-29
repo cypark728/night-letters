@@ -1,0 +1,6 @@
+# Both entry points validate credentials in the function itself.
+[functions.send-reply-push]
+verify_jwt = false
+
+[functions.test-push]
+verify_jwt = false

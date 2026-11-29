@@ -988,3 +988,6 @@ select.input { width: 100%; min-height: 48px; }
 .reply-share-dialog h2, .reply-share-dialog p { margin:0; }
 .reply-share-action { padding:14px 18px; border:0; border-top:1px solid var(--paper-2); background:var(--paper); color:var(--ink); cursor:pointer; font:inherit; text-align:center; }
 .reply-share-action:hover { background:var(--paper-2); }
+
+/* The final week includes Saturday: keep all six choices usable on small phones. */
+.chips--six { grid-template-columns: repeat(6, minmax(44px, 1fr)); }

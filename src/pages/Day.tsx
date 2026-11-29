@@ -19,7 +19,7 @@ export default function Day() {
   return <div className="page"><main className="container stack day">
     <TopBar back={`/?w=${letterGroup(letter.date)[0].date}`} sub="편지 모아보기" />
     <h1 className="display display--md">{letter.title}</h1>
-    <nav className="chips" aria-label="편지 선택">{letterGroup(letter.date).map(l => <Link key={l.number} className={l.date === date ? 'chip is-on' : 'chip'} to={`/day/${l.date}`}>{l.number}번째<span className="chip__sub">{mmdd(l.date)}</span></Link>)}</nav>
+    <nav className={letterGroup(letter.date).length === 6 ? 'chips chips--six' : 'chips'} aria-label="편지 선택">{letterGroup(letter.date).map(l => <Link key={l.number} className={l.date === date ? 'chip is-on' : 'chip'} to={`/day/${l.date}`}>{l.number}번째<span className="chip__sub">{mmdd(l.date)}</span></Link>)}</nav>
     <div className="row-wrap">
       {entries.length > 0 && <Link to={`/share/${date}`} className="btn btn--primary grow">한 사람씩 함께 읽기</Link>}
       {me && <Link to={`/write?date=${date}`} className="btn btn--ghost grow">내 답장 쓰기 · 수정</Link>}

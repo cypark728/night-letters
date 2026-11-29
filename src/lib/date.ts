@@ -91,6 +91,8 @@ export const LETTERS = Array.from({ length: 30 }, (_, index) => {
   const weekday = ((offset % 5) + 5) % 5
   return { number: index + 1, date: addDays('2026-11-09', weeks * 7 + weekday), title: `${ORDINALS[index]} 번째 편지` }
 })
+// Final week has one additional letter on Saturday.
+LETTERS.push({ number: 31, date: '2026-12-05', title: '서른한 번째 편지' })
 export function letterForDate(date: string | undefined) { return LETTERS.find(l => l.date === date) }
 export function currentLetter() {
   return LETTERS.filter(l => l.date <= todayISO()).at(-1) ?? LETTERS[0]
@@ -98,7 +100,8 @@ export function currentLetter() {
 export function letterTitle(date: string) { return letterForDate(date)?.title ?? '편지' }
 export function letterGroup(date: string) {
   const n = letterForDate(date)?.number ?? currentLetter().number
-  return LETTERS.slice(Math.floor((n - 1) / 5) * 5, Math.floor((n - 1) / 5) * 5 + 5)
+  const start = Math.min(Math.floor((n - 1) / 5) * 5, 25)
+  return LETTERS.slice(start, start === 25 ? 31 : start + 5)
 }
 export function nextLetter(date: string) {
   const n = letterForDate(date)?.number

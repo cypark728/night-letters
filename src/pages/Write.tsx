@@ -169,7 +169,7 @@ export default function Write() {
           <legend className="field-label">어느 편지의 답장인가요?</legend>
           <div className="weekpick">
             <button type="button" className="icon-btn" aria-label="지난주" disabled={!letterForDate(addDays(letterGroup(date)[0].date,-7))} onClick={() => setDate(addDays(letterGroup(date)[0].date,-7))}><Icon name="left" /></button>
-            <div className="chips">{letterGroup(date).map(l => <button key={l.number} type="button" className={l.date === date ? 'chip is-on' : 'chip'} aria-pressed={l.date === date} onClick={() => setDate(l.date)} aria-label={l.title}><span>{l.number}번째</span><span className="chip__sub">{mmdd(l.date)}</span></button>)}</div>
+            <div className={letterGroup(date).length === 6 ? 'chips chips--six' : 'chips'}>{letterGroup(date).map(l => <button key={l.number} type="button" className={l.date === date ? 'chip is-on' : 'chip'} aria-pressed={l.date === date} onClick={() => setDate(l.date)} aria-label={l.title}><span>{l.number}번째</span><span className="chip__sub">{mmdd(l.date)}</span></button>)}</div>
             <button type="button" className="icon-btn" aria-label="다음 주" disabled={!letterForDate(addDays(letterGroup(date)[0].date,7))} onClick={() => setDate(addDays(letterGroup(date)[0].date,7))}><Icon name="right" /></button>
           </div>
           <span className="muted small center">{weekLabel(letterGroup(date)[0].date)}</span>
